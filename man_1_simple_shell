@@ -1,0 +1,32 @@
+.TH HSH 1 "December 2026" "Holberton School" "User Commands"
+.SH NAME
+hsh \- simple UNIX command line interpreter
+.SH SYNOPSIS
+.B hsh
+.SH DESCRIPTION
+.B hsh
+is a GNU89 C command interpreter supporting interactive and non-interactive
+execution of commands. In interactive mode, it displays a prompt and reads
+lines from standard input until end-of-file (EOF). In non-interactive mode, it
+reads and executes commands from piped or redirected input.
+.SH FEATURES
+.TP
+Task 0–1
+Documentation and Betty-compliant C source structure.
+.TP
+Task 2
+Executes single-word commands using
+.BR fork (2),
+.BR execve (2),
+and
+.BR wait (2)
+with the process environment.
+.TP
+Task 3
+Splits input lines into argument vectors for commands with arguments.
+.SH EXIT STATUS
+Returns the exit status of the last executed command, or 0 on clean EOF.
+.SH AUTHORS
+Layal Abdullah <15751@holbertonstudents.com>
+.br
+Ibtisam Alzuayr <ibtisam.alzuayr@holbertonstudents.com>
