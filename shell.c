@@ -73,6 +73,7 @@ int shell_loop(const char *prog_name)
 	{
 		if (interactive)
 			write(STDOUT_FILENO, "($) ", 4);
+
 		nread = getline(&line, &cap, stdin);
 		if (nread == -1)
 		{
@@ -80,14 +81,23 @@ int shell_loop(const char *prog_name)
 				write(STDOUT_FILENO, "\n", 1);
 			break;
 		}
+
 		line_no++;
 		argv = tokenize_line(line);
+
 		if (argv != NULL)
 		{
+			if (strcmp(argv[0], "exit") == 0)
+			{
+				free_argv(argv);
+				break;
+			}
+
 			last_status = execute_argv(argv, prog_name, line_no);
 			free_argv(argv);
 		}
 	}
+
 	free(line);
 	return (last_status);
 }
