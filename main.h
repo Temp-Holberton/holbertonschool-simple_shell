@@ -23,5 +23,5 @@ void print_not_found(const char *prog_name, unsigned long line_no,
 /* shell.c */
 int execute_argv(char **argv, const char *prog_name, unsigned long line_no);
 int shell_loop(const char *prog_name);
-
+char *find_command_path(const char *cmd);
 #endif /* MAIN_H */

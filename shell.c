@@ -1,36 +1,55 @@
+
 #include "main.h"
 
 /**
- * execute_argv - forks and executes a command vector using execve
+ * execute_argv - resolves and executes a command
  * @argv: NULL-terminated argument vector
  * @prog_name: argv[0] of the shell
  * @line_no: 1-based input line counter
  *
- * Return: exit status of child process, or 127 on exec failure
+ * Return: exit status of child process, or 127 if not found
  */
 int execute_argv(char **argv, const char *prog_name, unsigned long line_no)
 {
 	pid_t pid;
 	int status = 0;
+	char *command_path;
 
 	if (argv == NULL || argv[0] == NULL)
 		return (0);
+
+	command_path = find_command_path(argv[0]);
+	if (command_path == NULL)
+	{
+		print_not_found(prog_name, line_no, argv[0]);
+		return (127);
+	}
+
 	pid = fork();
 	if (pid < 0)
 	{
 		perror(prog_name != NULL ? prog_name : "hsh");
+		free(command_path);
 		return (1);
 	}
 	if (pid == 0)
 	{
-		execve(argv[0], argv, environ);
+		execve(command_path, argv, environ);
 		print_not_found(prog_name, line_no, argv[0]);
 		_exit(127);
 	}
+
 	if (wait(&status) < 0)
+	{
+		free(command_path);
 		return (1);
+	}
+
+	free(command_path);
+
 	if (WIFEXITED(status))
 		return (WEXITSTATUS(status));
+
 	return (1);
 }
 
