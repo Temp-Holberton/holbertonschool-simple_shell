@@ -54,6 +54,17 @@ int execute_argv(char **argv, const char *prog_name, unsigned long line_no)
 }
 
 /**
+ * print_environment - prints all environment variables
+ */
+static void print_environment(void)
+{
+	char **env;
+
+	for (env = environ; *env != NULL; env++)
+		printf("%s\n", *env);
+}
+
+/**
  * shell_loop - reads lines, tokenizes arguments, and executes commands
  * @prog_name: argv[0] of the shell
  *
@@ -91,6 +102,13 @@ int shell_loop(const char *prog_name)
 			{
 				free_argv(argv);
 				break;
+			}
+
+			if (strcmp(argv[0], "env") == 0)
+			{
+				print_environment();
+				free_argv(argv);
+				continue;
 			}
 
 			last_status = execute_argv(argv, prog_name, line_no);
