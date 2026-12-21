@@ -35,20 +35,19 @@ int execute_argv(char **argv, const char *prog_name, unsigned long line_no)
 }
 
 /**
- * shell_loop - reads lines, tokenizes arguments, and executes commands
+ * shell_loop - reads single-word commands and executes them
  * @prog_name: argv[0] of the shell
  *
  * Return: last command status
  */
 int shell_loop(const char *prog_name)
 {
-	char *line = NULL;
+	char *line = NULL, *start, *end;
 	size_t cap = 0;
 	ssize_t nread;
-	char **argv;
+	char *argv[2];
 	unsigned long line_no = 0;
-	int interactive = isatty(STDIN_FILENO);
-	int last_status = 0;
+	int interactive = isatty(STDIN_FILENO), last_status = 0;
 
 	while (1)
 	{
@@ -62,11 +61,18 @@ int shell_loop(const char *prog_name)
 			break;
 		}
 		line_no++;
-		argv = tokenize_line(line);
-		if (argv != NULL)
+		start = line;
+		while (*start == ' ' || *start == '\t' || *start == '\r' || *start == '\n')
+			start++;
+		end = start;
+		while (*end != '\0' && *end != ' ' && *end != '\t' && *end != '\r' && *end != '\n')
+			end++;
+		*end = '\0';
+		if (*start != '\0')
 		{
+			argv[0] = start;
+			argv[1] = NULL;
 			last_status = execute_argv(argv, prog_name, line_no);
-			free_argv(argv);
 		}
 	}
 	free(line);
