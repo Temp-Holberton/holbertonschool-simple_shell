@@ -1,0 +1,81 @@
+<mxfile host="65bd71144e">
+    <diagram id="shell-flow" name="shell.c Flow">
+        <mxGraphModel dx="676" dy="781" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="950" math="0" shadow="1">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563eb;strokeWidth=2;fontStyle=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="main(argc, argv)&#xa;calls shell_loop(argv[0])" vertex="1">
+                    <mxGeometry height="55" width="280" x="275" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284c7;strokeWidth=2;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="shell_loop(): isatty(STDIN_FILENO)?&#xa;If true: write(&quot;($) &quot;)&#xa;getline(&amp;line, &amp;cap, stdin)" vertex="1">
+                    <mxGeometry height="65" width="280" x="275" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#d97706;strokeWidth=2;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="nread == -1 (EOF)?" vertex="1">
+                    <mxGeometry height="75" width="180" x="325" y="215" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3y" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#dc2626;strokeWidth=2;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="free(line) &amp; return last_status" vertex="1">
+                    <mxGeometry height="50" width="220" x="570" y="227" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563eb;strokeWidth=2;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="line_no++&#xa;argv = tokenize_line(line)" vertex="1">
+                    <mxGeometry height="55" width="280" x="275" y="325" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#d97706;strokeWidth=2;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="argv[0] == &quot;exit&quot;?" vertex="1">
+                    <mxGeometry height="70" width="180" x="325" y="410" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5y" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#dc2626;strokeWidth=2;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="free_argv(argv)&#xa;break -&gt; free(line)" vertex="1">
+                    <mxGeometry height="50" width="220" x="570" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="s6" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#d97706;strokeWidth=2;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="argv[0] == &quot;env&quot;?" vertex="1">
+                    <mxGeometry height="70" width="180" x="325" y="510" as="geometry"/>
+                </mxCell>
+                <mxCell id="s6y" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16a34a;strokeWidth=2;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="print_environment()&#xa;free_argv(argv), continue" vertex="1">
+                    <mxGeometry height="50" width="220" x="570" y="520" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16a34a;strokeWidth=2;fontStyle=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="execute_argv(argv, prog_name, line_no)&#xa;find_command_path() -&gt; fork()&#xa;child: execve() / _exit(127)&#xa;parent: wait(&amp;status)" vertex="1">
+                    <mxGeometry height="80" width="300" x="265" y="615" as="geometry"/>
+                </mxCell>
+                <mxCell id="s8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284c7;strokeWidth=2;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="free_argv(argv) &amp; loop" vertex="1">
+                    <mxGeometry height="50" width="280" x="275" y="730" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="s2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="s3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="s3y" value="Yes">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="s4" value="No">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="s4" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="s5">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="s5" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="s5y" value="Yes">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="s5" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="s6" value="No">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="s6" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="s6y" value="Yes">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="s6" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="s7" value="No">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10" edge="1" parent="1" source="s7" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="s8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e11" edge="1" parent="1" source="s8" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="s2">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="160" y="755"/>
+                            <mxPoint x="160" y="152"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

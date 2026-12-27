@@ -1,0 +1,31 @@
+<mxfile host="65bd71144e">
+    <diagram id="error-flow" name="error.c Flow">
+        <mxGraphModel dx="595" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="520" background="none" math="0" shadow="1">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="r1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563eb;strokeWidth=2;fontStyle=1;sketch=1;curveFitting=1;jiggle=2;" value="print_not_found(prog_name, line_no, cmd)" vertex="1">
+                    <mxGeometry height="55" width="320" x="260" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="r2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284c7;strokeWidth=2;sketch=1;curveFitting=1;jiggle=2;" value="prefix = prog_name ? prog_name : &quot;hsh&quot;&#xa;write(STDERR, prefix, str_len(prefix))&#xa;write(STDERR, &quot;: &quot;, 2)" vertex="1">
+                    <mxGeometry height="65" width="320" x="260" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="r3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284c7;strokeWidth=2;sketch=1;curveFitting=1;jiggle=2;" value="write_ulong(line_no)&#xa;Recursive base-10 digits to STDERR" vertex="1">
+                    <mxGeometry height="60" width="320" x="260" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="r4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16a34a;strokeWidth=2;fontStyle=1;sketch=1;curveFitting=1;jiggle=2;" value="write(STDERR, &quot;: &quot;, 2)&#xa;If cmd != NULL: write(STDERR, cmd, str_len(cmd))&#xa;write(STDERR, &quot;: not found\n&quot;, 12)" vertex="1">
+                    <mxGeometry height="75" width="320" x="260" y="315" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="r1" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="r2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="r2" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="r3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="r3" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="r4">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

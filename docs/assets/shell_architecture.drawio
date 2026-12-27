@@ -1,0 +1,69 @@
+<mxfile host="65bd71144e">
+    <diagram id="hsh-arch" name="hsh Architecture Flow">
+        <mxGraphModel dx="1018" dy="936" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="980" background="light-dark(#FFFFFF,#121212)" math="0" shadow="1">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="n1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6c8ebf;fontStyle=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;labelBackgroundColor=none;shadow=0;textShadow=0;" value="main(argc, argv) -&amp;gt; shell_loop(argv[0])" vertex="1">
+                    <mxGeometry height="50" width="320" x="230" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="n2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6c8ebf;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;labelBackgroundColor=none;shadow=0;textShadow=0;" value="If interactive (isatty): write &quot;($) &quot;&#xa;getline(&amp;amp;line, &amp;amp;cap, stdin)" vertex="1">
+                    <mxGeometry height="60" width="320" x="230" y="115" as="geometry"/>
+                </mxCell>
+                <mxCell id="n3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;labelBackgroundColor=none;shadow=0;textShadow=0;" value="EOF (-1 / Ctrl+D)?" vertex="1">
+                    <mxGeometry height="75" width="190" x="295" y="205" as="geometry"/>
+                </mxCell>
+                <mxCell id="n3e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#b85450;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;labelBackgroundColor=none;shadow=0;textShadow=0;" value="free(line) &amp;amp; return last_status" vertex="1">
+                    <mxGeometry height="50" width="230" x="560" y="218" as="geometry"/>
+                </mxCell>
+                <mxCell id="n4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6c8ebf;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;labelBackgroundColor=none;shadow=0;textShadow=0;" value="line_no++&#xa;argv = tokenize_line(line)  [Task 3: parser.c]" vertex="1">
+                    <mxGeometry height="60" width="320" x="230" y="315" as="geometry"/>
+                </mxCell>
+                <mxCell id="n5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#d6b656;fontStyle=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;labelBackgroundColor=none;shadow=0;textShadow=0;" value="HOOK A: Built-ins [Tasks 5–6: builtins.c]&#xa;BEFORE fork(): exit / env" vertex="1">
+                    <mxGeometry height="60" width="320" x="230" y="410" as="geometry"/>
+                </mxCell>
+                <mxCell id="n6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#d6b656;fontStyle=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;labelBackgroundColor=none;shadow=0;textShadow=0;" value="HOOK B: PATH Lookup [Task 4: path.c]&#xa;BEFORE fork(): stat() / access()&#xa;If not found -&amp;gt; print_not_found() (127)" vertex="1">
+                    <mxGeometry height="75" width="320" x="230" y="505" as="geometry"/>
+                </mxCell>
+                <mxCell id="n7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82b366;fontStyle=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;labelBackgroundColor=none;shadow=0;textShadow=0;" value="execute_argv(argv, prog_name, line_no)&#xa;[Task 2: shell.c]&#xa;fork() -&amp;gt; child: execve(..., environ)&#xa;parent: wait(&amp;amp;status)" vertex="1">
+                    <mxGeometry height="80" width="320" x="230" y="615" as="geometry"/>
+                </mxCell>
+                <mxCell id="n8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6c8ebf;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;labelBackgroundColor=none;shadow=0;textShadow=0;" value="free_argv(argv)  [Task 3: parser.c]&#xa;Loop back to prompt" vertex="1">
+                    <mxGeometry height="60" width="320" x="230" y="730" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="n1" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;" target="n2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="n2" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;" target="n3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="n3" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;" target="n3e" value="Yes">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="n3" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;" target="n4" value="No">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="n4" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;" target="n5">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="n5" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;" target="n6">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="n6" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;" target="n7">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="n7" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;" target="n8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="n8" style="edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;entryX=0;entryY=0.5;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;" target="n2">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="160" y="760"/>
+                            <mxPoint x="160" y="145"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

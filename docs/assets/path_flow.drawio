@@ -1,0 +1,61 @@
+<mxfile host="65bd71144e">
+    <diagram id="path-flow" name="path.c Flow">
+        <mxGraphModel dx="601" dy="694" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="760" math="0" shadow="1">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="t1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563eb;strokeWidth=2;fontStyle=1;sketch=1;curveFitting=1;jiggle=2;roundedPerimeter=1;" value="find_command_path(cmd)&#xa;if NULL or empty -&gt; return NULL" vertex="1">
+                    <mxGeometry height="55" width="300" x="260" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="t2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#d97706;strokeWidth=2;sketch=1;curveFitting=1;jiggle=2;rounded=1;roundedPerimeter=1;" value="Contains &#39;/&#39;?" vertex="1">
+                    <mxGeometry height="75" width="180" x="320" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="t2y" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16a34a;strokeWidth=2;sketch=1;curveFitting=1;jiggle=2;roundedPerimeter=1;" value="access(cmd, X_OK) == 0?&#xa;Yes: copy_string(cmd)&#xa;No: return NULL" vertex="1">
+                    <mxGeometry height="65" width="220" x="560" y="125" as="geometry"/>
+                </mxCell>
+                <mxCell id="t3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284c7;strokeWidth=2;sketch=1;curveFitting=1;jiggle=2;roundedPerimeter=1;" value="Scan environ for &quot;PATH=&quot;&#xa;If missing -&gt; return NULL" vertex="1">
+                    <mxGeometry height="55" width="300" x="260" y="235" as="geometry"/>
+                </mxCell>
+                <mxCell id="t4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284c7;strokeWidth=2;sketch=1;curveFitting=1;jiggle=2;roundedPerimeter=1;" value="search_path(path, cmd)&#xa;Split on &#39;:&#39; (empty entry -&gt; &quot;.&quot;)" vertex="1">
+                    <mxGeometry height="60" width="300" x="260" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="t5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284c7;strokeWidth=2;sketch=1;curveFitting=1;jiggle=2;roundedPerimeter=1;" value="search_path_entry()&#xa;join_path(dir, cmd)" vertex="1">
+                    <mxGeometry height="55" width="300" x="260" y="425" as="geometry"/>
+                </mxCell>
+                <mxCell id="t6" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#d97706;strokeWidth=2;sketch=1;curveFitting=1;jiggle=2;rounded=1;roundedPerimeter=1;" value="access(candidate, X_OK) == 0?" vertex="1">
+                    <mxGeometry height="80" width="220" x="300" y="515" as="geometry"/>
+                </mxCell>
+                <mxCell id="t6y" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16a34a;strokeWidth=2;fontStyle=1;sketch=1;curveFitting=1;jiggle=2;roundedPerimeter=1;" value="return candidate" vertex="1">
+                    <mxGeometry height="50" width="180" x="580" y="530" as="geometry"/>
+                </mxCell>
+                <mxCell id="t7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#dc2626;strokeWidth=2;sketch=1;curveFitting=1;jiggle=2;roundedPerimeter=1;" value="free(candidate)&#xa;Next entry or return NULL" vertex="1">
+                    <mxGeometry height="55" width="300" x="260" y="635" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="t1" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="t2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="t2" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="t2y" value="Yes">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="t2" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="t3" value="No">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="t3" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="t4">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="t4" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="t5">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="t5" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="t6">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="t6" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="t6y" value="Yes">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="t6" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="t7" value="No">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
