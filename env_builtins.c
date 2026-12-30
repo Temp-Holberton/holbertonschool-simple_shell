@@ -98,8 +98,9 @@ int builtin_setenv(char **argv)
 	int idx;
 	char *entry, **new_env;
 
-	if (argv[1] == NULL || argv[2] == NULL || argv[3] != NULL ||
-	    argv[1][0] == '\0')
+	if (argv[1] == NULL || argv[2] == NULL)
+		return (0);
+	if (argv[3] != NULL || argv[1][0] == '\0')
 	{
 		write(STDERR_FILENO, "setenv: usage: setenv VARIABLE VALUE\n", 37);
 		return (1);
