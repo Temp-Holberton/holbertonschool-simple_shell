@@ -26,6 +26,11 @@ void print_not_found(const char *prog_name, unsigned long line_no,
 /* getline.c */
 ssize_t _getline(char **lineptr, size_t *n, int fd);
 
+/* env_builtins.c */
+void free_shell_env(void);
+int builtin_setenv(char **argv);
+int builtin_unsetenv(char **argv);
+
 /* shell.c */
 int execute_argv(char **argv, const char *prog_name, unsigned long line_no);
 int shell_loop(const char *prog_name);

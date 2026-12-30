@@ -174,11 +174,24 @@ int shell_loop(const char *prog_name)
 				free_argv(argv);
 				continue;
 			}
+			if (_strcmp(argv[0], "setenv") == 0)
+			{
+				last_status = builtin_setenv(argv);
+				free_argv(argv);
+				continue;
+			}
+			if (_strcmp(argv[0], "unsetenv") == 0)
+			{
+				last_status = builtin_unsetenv(argv);
+				free_argv(argv);
+				continue;
+			}
 			last_status = execute_argv(argv, prog_name, line_no);
 			free_argv(argv);
 		}
 	}
 	free(line);
+	free_shell_env();
 	return (last_status);
 }
 
