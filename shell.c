@@ -30,6 +30,45 @@ static int parse_exit_status(const char *arg, int *status)
 }
 
 /**
+ * print_illegal_exit - prints sh-style illegal exit argument error to stderr
+ * @prog_name: argv[0] of the shell
+ * @line_no: 1-based input line counter
+ * @arg: invalid exit argument
+ */
+static void print_illegal_exit(const char *prog_name, unsigned long line_no,
+			       const char *arg)
+{
+	const char *prefix = (prog_name != NULL) ? prog_name : "hsh";
+	char buf[32];
+	int len = 0;
+
+	write(STDERR_FILENO, prefix, str_len(prefix));
+	write(STDERR_FILENO, ": ", 2);
+
+	if (line_no == 0)
+		buf[len++] = '0';
+	else
+	{
+		char rev[32];
+		int r = 0;
+
+		while (line_no > 0)
+		{
+			rev[r++] = (char)('0' + (line_no % 10));
+			line_no /= 10;
+		}
+		while (r > 0)
+			buf[len++] = rev[--r];
+	}
+	write(STDERR_FILENO, buf, len);
+
+	write(STDERR_FILENO, ": exit: Illegal number: ", 24);
+	if (arg != NULL)
+		write(STDERR_FILENO, arg, str_len(arg));
+	write(STDERR_FILENO, "\n", 1);
+}
+
+/**
  * execute_argv - resolves and executes a command
  * @argv: NULL-terminated argument vector
  * @prog_name: argv[0] of the shell
@@ -130,7 +169,10 @@ int shell_loop(const char *prog_name)
 					if (parse_exit_status(argv[1], &exit_code) == 0)
 						last_status = exit_code;
 					else
+					{
+						print_illegal_exit(prog_name, line_no, argv[1]);
 						last_status = 2;
+					}
 				}
 				free_argv(argv);
 				break;
