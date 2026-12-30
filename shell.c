@@ -1,6 +1,16 @@
 #include "main.h"
 
 /**
+ * handle_sigint - handles Ctrl+C (SIGINT) without exiting the shell
+ * @sig: signal number (unused)
+ */
+static void handle_sigint(int sig)
+{
+	(void)sig;
+	write(STDOUT_FILENO, "\n($) ", 5);
+}
+
+/**
  * parse_exit_status - parses a non-negative integer status for exit
  * @arg: status argument string
  * @status: pointer to store parsed exit code
@@ -40,18 +50,15 @@ static void print_illegal_exit(const char *prog_name, unsigned long line_no,
 {
 	const char *prefix = (prog_name != NULL) ? prog_name : "hsh";
 	char buf[32];
-	int len = 0;
+	char rev[32];
+	int len = 0, r = 0;
 
 	write(STDERR_FILENO, prefix, str_len(prefix));
 	write(STDERR_FILENO, ": ", 2);
-
 	if (line_no == 0)
 		buf[len++] = '0';
 	else
 	{
-		char rev[32];
-		int r = 0;
-
 		while (line_no > 0)
 		{
 			rev[r++] = (char)('0' + (line_no % 10));
@@ -61,7 +68,6 @@ static void print_illegal_exit(const char *prog_name, unsigned long line_no,
 			buf[len++] = rev[--r];
 	}
 	write(STDERR_FILENO, buf, len);
-
 	write(STDERR_FILENO, ": exit: Illegal number: ", 24);
 	if (arg != NULL)
 		write(STDERR_FILENO, arg, str_len(arg));
@@ -84,14 +90,12 @@ int execute_argv(char **argv, const char *prog_name, unsigned long line_no)
 
 	if (argv == NULL || argv[0] == NULL)
 		return (0);
-
 	command_path = find_command_path(argv[0]);
 	if (command_path == NULL)
 	{
 		print_not_found(prog_name, line_no, argv[0]);
 		return (127);
 	}
-
 	pid = fork();
 	if (pid < 0)
 	{
@@ -101,34 +105,20 @@ int execute_argv(char **argv, const char *prog_name, unsigned long line_no)
 	}
 	if (pid == 0)
 	{
+		signal(SIGINT, SIG_DFL);
 		execve(command_path, argv, environ);
 		print_not_found(prog_name, line_no, argv[0]);
 		_exit(127);
 	}
-
 	if (wait(&status) < 0)
 	{
 		free(command_path);
 		return (1);
 	}
-
 	free(command_path);
-
 	if (WIFEXITED(status))
 		return (WEXITSTATUS(status));
-
 	return (1);
-}
-
-/**
- * print_environment - prints all environment variables
- */
-static void print_environment(void)
-{
-	char **env;
-
-	for (env = environ; *env != NULL; env++)
-		printf("%s\n", *env);
 }
 
 /**
@@ -139,14 +129,14 @@ static void print_environment(void)
  */
 int shell_loop(const char *prog_name)
 {
-	char *line = NULL;
+	char *line = NULL, **argv, **env;
 	size_t cap = 0;
 	ssize_t nread;
-	char **argv;
 	unsigned long line_no = 0;
-	int interactive = isatty(STDIN_FILENO);
-	int last_status = 0, exit_code;
+	int interactive = isatty(STDIN_FILENO), last_status = 0, exit_code;
 
+	if (interactive)
+		signal(SIGINT, handle_sigint);
 	while (1)
 	{
 		if (interactive)
@@ -179,7 +169,8 @@ int shell_loop(const char *prog_name)
 			}
 			if (_strcmp(argv[0], "env") == 0)
 			{
-				print_environment();
+				for (env = environ; *env != NULL; env++)
+					printf("%s\n", *env);
 				free_argv(argv);
 				continue;
 			}
