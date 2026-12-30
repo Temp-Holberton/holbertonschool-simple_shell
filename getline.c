@@ -14,6 +14,7 @@ static int ensure_line_capacity(char **lineptr, size_t *n, size_t min_cap)
 {
 	char *resized;
 	size_t new_cap;
+	size_t copy_len;
 
 	if (*lineptr != NULL && *n >= min_cap)
 		return (0);
@@ -22,9 +23,18 @@ static int ensure_line_capacity(char **lineptr, size_t *n, size_t min_cap)
 	while (new_cap < min_cap)
 		new_cap *= 2;
 
-	resized = realloc(*lineptr, new_cap);
+	resized = malloc(new_cap);
 	if (resized == NULL)
 		return (-1);
+
+	if (*lineptr != NULL)
+	{
+		copy_len = *n;
+		if (copy_len > new_cap)
+			copy_len = new_cap;
+		_memcpy(resized, *lineptr, copy_len);
+		free(*lineptr);
+	}
 
 	*lineptr = resized;
 	*n = new_cap;
