@@ -162,7 +162,9 @@ int builtin_unsetenv(char **argv)
 	int idx;
 	char **new_env;
 
-	if (argv[1] == NULL || argv[2] != NULL || argv[1][0] == '\0')
+	if (argv[1] == NULL)
+		return (0);
+	if (argv[2] != NULL || argv[1][0] == '\0')
 	{
 		write(STDERR_FILENO, "unsetenv: usage: unsetenv VARIABLE\n", 35);
 		return (1);
