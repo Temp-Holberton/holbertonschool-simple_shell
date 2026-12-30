@@ -58,7 +58,7 @@ char **tokenize_line(char *line)
 			free_argv(argv);
 			return (NULL);
 		}
-		memcpy(argv[count], token, (size_t)str_len(token) + 1);
+		_memcpy(argv[count], token, (size_t)str_len(token) + 1);
 		count++;
 		token = strtok(NULL, " \t\r\n");
 	}

@@ -17,8 +17,13 @@ void free_argv(char **argv);
 
 /* error.c */
 int str_len(const char *s);
+int _strcmp(const char *s1, const char *s2);
+char *_memcpy(char *dest, const char *src, size_t n);
 void print_not_found(const char *prog_name, unsigned long line_no,
 		     const char *cmd);
+
+/* getline.c */
+ssize_t _getline(char **lineptr, size_t *n, int fd);
 
 /* shell.c */
 int execute_argv(char **argv, const char *prog_name, unsigned long line_no);

@@ -1,4 +1,3 @@
-
 #include "main.h"
 
 /**
@@ -17,7 +16,7 @@ static char *copy_string(const char *str)
 	if (copy == NULL)
 		return (NULL);
 
-	memcpy(copy, str, len + 1);
+	_memcpy(copy, str, len + 1);
 	return (copy);
 }
 
@@ -39,9 +38,9 @@ static char *join_path(const char *dir, const char *cmd)
 	if (full_path == NULL)
 		return (NULL);
 
-	memcpy(full_path, dir, dir_len);
+	_memcpy(full_path, dir, dir_len);
 	full_path[dir_len] = '/';
-	memcpy(full_path + dir_len + 1, cmd, cmd_len + 1);
+	_memcpy(full_path + dir_len + 1, cmd, cmd_len + 1);
 	return (full_path);
 }
 
@@ -66,7 +65,7 @@ static char *search_path_entry(const char *start, size_t len,
 		directory = malloc(len + 1);
 		if (directory == NULL)
 			return (NULL);
-		memcpy(directory, start, len);
+		_memcpy(directory, start, len);
 		directory[len] = '\0';
 	}
 

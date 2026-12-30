@@ -1,4 +1,3 @@
-
 #include "main.h"
 
 /**
@@ -85,7 +84,7 @@ int shell_loop(const char *prog_name)
 		if (interactive)
 			write(STDOUT_FILENO, "($) ", 4);
 
-		nread = getline(&line, &cap, stdin);
+		nread = _getline(&line, &cap, STDIN_FILENO);
 		if (nread == -1)
 		{
 			if (interactive)
@@ -98,13 +97,13 @@ int shell_loop(const char *prog_name)
 
 		if (argv != NULL)
 		{
-			if (strcmp(argv[0], "exit") == 0)
+			if (_strcmp(argv[0], "exit") == 0)
 			{
 				free_argv(argv);
 				break;
 			}
 
-			if (strcmp(argv[0], "env") == 0)
+			if (_strcmp(argv[0], "env") == 0)
 			{
 				print_environment();
 				free_argv(argv);

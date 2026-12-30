@@ -18,6 +18,40 @@ int str_len(const char *s)
 }
 
 /**
+ * _strcmp - compares two NUL-terminated strings
+ * @s1: first string
+ * @s2: second string
+ *
+ * Return: 0 if equal, difference of first mismatched bytes otherwise
+ */
+int _strcmp(const char *s1, const char *s2)
+{
+	while (*s1 != '\0' && *s1 == *s2)
+	{
+		s1++;
+		s2++;
+	}
+	return ((unsigned char)*s1 - (unsigned char)*s2);
+}
+
+/**
+ * _memcpy - copies n bytes from src to dest
+ * @dest: destination buffer
+ * @src: source buffer
+ * @n: number of bytes to copy
+ *
+ * Return: pointer to dest
+ */
+char *_memcpy(char *dest, const char *src, size_t n)
+{
+	size_t i;
+
+	for (i = 0; i < n; i++)
+		dest[i] = src[i];
+	return (dest);
+}
+
+/**
  * write_ulong - writes an unsigned long in base 10 to stderr
  * @n: number to write
  */
