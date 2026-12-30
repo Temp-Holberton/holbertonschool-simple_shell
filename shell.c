@@ -1,6 +1,35 @@
 #include "main.h"
 
 /**
+ * parse_exit_status - parses a non-negative integer status for exit
+ * @arg: status argument string
+ * @status: pointer to store parsed exit code
+ *
+ * Return: 0 on success, -1 if arg is invalid
+ */
+static int parse_exit_status(const char *arg, int *status)
+{
+	unsigned long val = 0;
+	int i = 0;
+
+	if (arg == NULL || arg[0] == '\0')
+		return (-1);
+
+	while (arg[i] != '\0')
+	{
+		if (arg[i] < '0' || arg[i] > '9')
+			return (-1);
+		val = (val * 10) + (unsigned long)(arg[i] - '0');
+		if (val > 2147483647UL)
+			return (-1);
+		i++;
+	}
+
+	*status = (int)(val % 256);
+	return (0);
+}
+
+/**
  * execute_argv - resolves and executes a command
  * @argv: NULL-terminated argument vector
  * @prog_name: argv[0] of the shell
@@ -77,13 +106,12 @@ int shell_loop(const char *prog_name)
 	char **argv;
 	unsigned long line_no = 0;
 	int interactive = isatty(STDIN_FILENO);
-	int last_status = 0;
+	int last_status = 0, exit_code;
 
 	while (1)
 	{
 		if (interactive)
 			write(STDOUT_FILENO, "($) ", 4);
-
 		nread = _getline(&line, &cap, STDIN_FILENO);
 		if (nread == -1)
 		{
@@ -91,30 +119,32 @@ int shell_loop(const char *prog_name)
 				write(STDOUT_FILENO, "\n", 1);
 			break;
 		}
-
 		line_no++;
 		argv = tokenize_line(line);
-
 		if (argv != NULL)
 		{
 			if (_strcmp(argv[0], "exit") == 0)
 			{
+				if (argv[1] != NULL)
+				{
+					if (parse_exit_status(argv[1], &exit_code) == 0)
+						last_status = exit_code;
+					else
+						last_status = 2;
+				}
 				free_argv(argv);
 				break;
 			}
-
 			if (_strcmp(argv[0], "env") == 0)
 			{
 				print_environment();
 				free_argv(argv);
 				continue;
 			}
-
 			last_status = execute_argv(argv, prog_name, line_no);
 			free_argv(argv);
 		}
 	}
-
 	free(line);
 	return (last_status);
 }
